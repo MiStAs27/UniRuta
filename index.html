@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Uni Ruta - Transporte Universitario</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header id="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <svg class="bus-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M3 6h18M3 10h18M8 14h.01M16 14h.01M6 18h12a2 2 0 002-2V8a2 2 0 00-2-2H6a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+                    </svg>
+                    <h1>Uni Ruta</h1>
+                </div>
+                
+                <nav id="desktop-nav">
+                    <a href="#" data-view="home">Inicio</a>
+                    <a href="#" data-view="rutas">Rutas y Horarios</a>
+                    <a href="#" data-view="reservas">Mis Reservas</a>
+                    <a href="#" data-view="contacto">Contacto</a>
+                </nav>
+
+                <div class="user-actions">
+                    <div id="user-info" class="user-info" style="display: none;">
+                        <span id="user-name"></span>
+                        <button id="logout-btn" class="btn-secondary">Salir</button>
+                    </div>
+                    <button id="login-btn" class="btn-primary">Iniciar Sesión</button>
+                </div>
+
+                <button id="mobile-menu-btn" class="mobile-menu-btn">
+                    <span class="hamburger"></span>
+                </button>
+            </div>
+
+            <!-- Mobile Menu -->
+            <nav id="mobile-nav" class="mobile-nav">
+                <a href="#" data-view="home">Inicio</a>
+                <a href="#" data-view="rutas">Rutas y Horarios</a>
+                <a href="#" data-view="reservas">Mis Reservas</a>
+                <a href="#" data-view="contacto">Contacto</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="main-content">
+        <!-- Home View -->
+        <section id="home-view" class="view active">
+            <!-- Hero Section -->
+            <div class="hero">
+                <div class="container hero-content">
+                    <h2 class="hero-title">Tu viaje seguro y rápido al campus</h2>
+                    <p class="hero-subtitle">Conexión confiable entre residencias y universidades. ¡Reserva tu asiento ahora!</p>
+                    <button class="btn-cta" data-view="rutas">Ver Rutas Disponibles</button>
+                </div>
+            </div>
+
+            <!-- Services Section -->
+            <section class="services">
+                <div class="container">
+                    <h3 class="section-title">Nuestros Servicios</h3>
+                    <div class="services-grid">
+                        <div class="service-card">
+                            <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                            </svg>
+                            <h4>Seguridad</h4>
+                            <p>Conductores certificados y unidades en óptimas condiciones</p>
+                        </div>
+                        <div class="service-card">
+                            <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+                            </svg>
+                            <h4>Puntualidad</h4>
+                            <p>Horarios precisos para que llegues a tiempo</p>
+                        </div>
+                        <div class="service-card">
+                            <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M5 12.55a11 11 0 0114.08 0M1.42 9a16 16 0 0121.16 0M8.53 16.11a6 6 0 016.95 0M12 20h.01"/>
+                            </svg>
+                            <h4>WiFi Gratis</h4>
+                            <p>Conectividad durante todo tu trayecto</p>
+                        </div>
+                        <div class="service-card">
+                            <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M3 6h18M3 10h18M8 14h.01M16 14h.01M6 18h12a2 2 0 002-2V8a2 2 0 00-2-2H6a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+                            </svg>
+                            <h4>Precios Estudiantiles</h4>
+                            <p>Tarifas accesibles para estudiantes</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </section>
+
+        <!-- Rutas View -->
+        <section id="rutas-view" class="view">
+            <div class="container">
+                <h3 class="section-title">Rutas y Horarios</h3>
+                
+                <!-- Search Form -->
+                <div class="search-form">
+                    <div class="form-group">
+                        <label>Origen</label>
+                        <select id="origen-select">
+                            <option value="">Todos los orígenes</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Destino</label>
+                        <select id="destino-select">
+                            <option value="">Todos los destinos</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Fecha</label>
+                        <input type="date" id="fecha-input">
+                    </div>
+                </div>
+
+                <!-- Rutas Results -->
+                <div id="rutas-container" class="rutas-container"></div>
+            </div>
+        </section>
+
+        <!-- Reservas View -->
+        <section id="reservas-view" class="view">
+            <div class="container">
+                <h3 class="section-title">Mis Reservas</h3>
+                <div id="reservas-container"></div>
+            </div>
+        </section>
+
+        <!-- Contacto View -->
+        <section id="contacto-view" class="view">
+            <div class="container">
+                <h3 class="section-title">Contáctanos</h3>
+                <div class="contacto-content">
+                    <div class="contacto-info">
+                        <div class="info-section">
+                            <h4>Información de Contacto</h4>
+                            <p>📧 Email: contacto@uniruta.com</p>
+                            <p>📱 Teléfono: +591 2-1234567</p>
+                            <p>📱 WhatsApp: +591 70123456</p>
+                            <p>📍 Dirección: La Paz, Bolivia</p>
+                        </div>
+                        <div class="info-section">
+                            <h4>Horario de Atención</h4>
+                            <p>Lunes a Viernes: 6:00 - 20:00</p>
+                            <p>Sábados: 7:00 - 14:00</p>
+                            <p>Domingos: Cerrado</p>
+                        </div>
+                    </div>
+                    <form id="contacto-form" class="contacto-form">
+                        <input type="text" placeholder="Tu nombre" required>
+                        <input type="email" placeholder="Tu email" required>
+                        <textarea placeholder="Tu mensaje" rows="4" required></textarea>
+                        <button type="submit" class="btn-primary">Enviar Mensaje</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>Uni Ruta</h4>
+                    <p>Tu mejor opción de transporte universitario en La Paz</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Enlaces Rápidos</h4>
+                    <p>Términos y Condiciones</p>
+                    <p>Política de Privacidad</p>
+                    <p>Preguntas Frecuentes</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Síguenos</h4>
+                    <p>Facebook: @UniRutaBolivia</p>
+                    <p>Instagram: @uniruta_bo</p>
+                    <p>Twitter: @UniRuta</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2025 Uni Ruta. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Login/Register Modal -->
+    <div id="login-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modal-title">Iniciar Sesión</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <!-- Login Form -->
+                <form id="login-form" class="auth-form">
+                    <input type="email" id="login-email" placeholder="Email" required>
+                    <input type="password" id="login-password" placeholder="Contraseña" required>
+                    <button type="submit" class="btn-primary">Iniciar Sesión</button>
+                    <p class="form-toggle">¿No tienes cuenta? <a href="#" id="show-register">Regístrate aquí</a></p>
+                </form>
+
+                <!-- Register Form -->
+                <form id="register-form" class="auth-form" style="display: none;">
+                    <input type="text" id="register-name" placeholder="Nombre completo" required>
+                    <input type="email" id="register-email" placeholder="Email" required>
+                    <input type="password" id="register-password" placeholder="Contraseña" required>
+                    <button type="submit" class="btn-primary">Crear Cuenta</button>
+                    <p class="form-toggle">¿Ya tienes cuenta? <a href="#" id="show-login">Inicia sesión aquí</a></p>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Firebase SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+    
+    <!-- Custom Script -->
+    <script src="script.js"></script>
+</body>
+</html>
